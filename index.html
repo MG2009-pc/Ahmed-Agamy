@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahmed Agamy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+    :root {
+      --primary:#00bcd4;
+      --accent:#0097a7;
+      --muted:#cbd5e1;
+      --bg1:#000000;
+      --bg2:#021a1d;
+      --card:rgba(255,255,255,0.1);
+      --glass:rgba(255,255,255,0.2);
+      --success:#00e5ff;
+      --gradient:linear-gradient(135deg,var(--bg1),var(--bg2));
+    }
+
+    * {box-sizing:border-box;transition:all .3s ease;}
+
+    body {
+      font-family:"Cairo",sans-serif;
+      background:var(--gradient);
+      color:#fff;
+      margin:0;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* Header section */
+    header {
+      position:relative;
+      background:linear-gradient(145deg,rgba(0,188,212,0.1),rgba(255,255,255,0.05));
+      border-radius:20px;
+      padding:40px 20px;
+      text-align:center;
+      box-shadow:0 0 30px rgba(0,0,0,.5);
+      overflow:hidden;
+      margin-bottom:30px;
+    }
+
+    header::before {
+      content:'';
+      position:absolute;
+      top:-50px;left:-50px;width:200px;height:200px;
+      background:radial-gradient(circle,var(--primary),transparent);
+      opacity:0.3;animation:float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {transform:translateY(0)}
+      50% {transform:translateY(20px)}
+    }
+
+    .avatar {
+      width:200px;height:200px;margin:auto;border-radius:50%;
+      overflow:hidden;border:4px solid var(--primary);
+      box-shadow:0 0 20px rgba(0,188,212,0.4);
+      animation:pop 1.4s ease;
+    }
+
+    @keyframes pop {
+      0%{transform:scale(0)}
+      100%{transform:scale(1)}
+    }
+
+    .avatar img {width:100%;height:100%;object-fit:cover;}
+
+    .doctor-meta h1 {
+      font-size:28px;
+      color:var(--success);
+      margin:15px 0 5px;
+    }
+
+    .doctor-meta p {
+      color:var(--muted);
+      font-size:16px;
+      margin:0;
+    }
+
+    /* Grid layout */
+    .grid {
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:25px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+
+    .card {
+      background:var(--card);
+      border-radius:16px;
+      padding:22px 24px;
+      box-shadow:0 0 25px rgba(0,0,0,.3);
+      backdrop-filter:blur(10px);
+      transform:translateY(0);
+    }
+
+    .card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 0 30px rgba(0,188,212,0.3);
+    }
+
+    h2,h3 {color:var(--primary);margin-top:0;}
+    ul {padding-left:20px;}
+
+    /* Gallery */
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .gallery img {
+      width:100%;
+      height:110px;
+      object-fit:cover;
+      border-radius:12px;
+      filter:brightness(.9);
+      cursor:pointer;
+      transition:transform .3s ease;
+    }
+
+    .gallery img:hover {
+      transform:scale(1.05);
+      filter:brightness(1.1) saturate(1.3);
+    }
+
+    /* Contact & Booking */
+    .contact-item {
+      background:rgba(255,255,255,0.08);
+      padding:10px 12px;
+      border-radius:10px;
+      margin-bottom:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .contact-item span {color:var(--muted);}
+
+    form {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:10px;
+    }
+
+    input,select,textarea {
+      padding:10px;
+      border-radius:8px;
+      border:none;
+      background:rgba(255,255,255,0.08);
+      color:#fff;
+      font-size:14px;
+    }
+
+    input:focus,select:focus,textarea:focus {
+      outline:2px solid var(--primary);
+    }
+
+    button {
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      padding:12px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover {background:var(--accent);}
+    button.secondary {
+      background:transparent;
+      border:1px solid var(--primary);
+    }
+    button.secondary:hover {
+      background:rgba(0,188,212,0.2);
+    }
+
+    .appt-item {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,0.08);
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:8px;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background:rgba(255,255,255,0.05);
+      padding:12px 15px;
+      border-right:3px solid var(--primary);
+      border-radius:8px;
+      margin-bottom:10px;
+      font-style:italic;
+    }
+
+    /* Table styling */
+    table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      text-align:center;
+    }
+
+    table td {
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      color:#ddd;
+    }
+
+    table tr:last-child td {
+      border-bottom:none;
+    }
+
+    /* Footer */
+    footer {
+      text-align:center;
+      margin-top:40px;
+      color:var(--muted);
+      padding:15px 0;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Floating booking button */
+    .float-btn {
+      position:fixed;
+      bottom:25px;
+      left:25px;
+      background:var(--primary);
+      color:#fff;
+      padding:15px 22px;
+      border-radius:30px;
+      cursor:pointer;
+      box-shadow:0 0 25px rgba(0,188,212,0.6);
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%{box-shadow:0 0 10px rgba(0,188,212,0.5);}
+      50%{box-shadow:0 0 25px rgba(0,188,212,0.8);}
+      100%{box-shadow:0 0 10px rgba(0,188,212,0.5);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="avatar">
+      <img src="6.jpg" alt="صورة الدكتور">
+    </div>
+    <div class="doctor-meta">
+      <h1 style="color: #56b3ff;"> Dr  Ahmed Agamy  </h1>
+      <p>يعمل كمندوب لشركات الادويه</p>
+      <p style="color:#9ca3af">البحيره_دمنهور</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <main>
+      <section class="card">
+<h2>نبذه عني</h2>    
+    <p>.د احمد محمد العجمي يعمل كمندوب لشركات الادويه
+          .</p>
+      </section>
+<br>
+      <section class="card">
+        <h2>الشركات</h2>
+       <h3 style="color: #ddd;"> <ul>
+          <li> Pharco</li>
+          <li>  Alincecs</li>
+          <li>Mpco</li>
+        </ul></h3>
+      </section>
+<br>
+      <section class="card">
+        <h2>معرض الاعمال</h2>
+        <div class="gallery">
+          <img src="16.jpg" alt="عيادة 1">
+          <img src="15.jpg" alt="عيادة 2">
+          <img src="18.jpg" alt="عيادة 3">
+             <img src="17.jpg" alt="عيادة 3">
+        </div>
+      </section>
+<br>
+      
+      <section class="card">
+        <h2>مواعيد العمل</h2>
+        <table>
+          <tbody>
+            <tr><td>الأحد - الخميس</td><td>9:00 ص — 5:00 م</td></tr>
+            <tr><td>الجمعة</td><td>مغلق</td></tr>
+            <tr><td>السبت</td><td>10:00 ص — 2:00 م</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h3>التواصل</h3>
+        <div class="contact-item"><div>📍 البحيره -  دمنهور</div><span>الموقع</span></div>
+        <div class="contact-item"><div>📞01024135668 <div><span>هاتف</span></div>
+        <div class="contact-item"><div>✉️ Ahmed Agamy@gmail.com</div><span>إيميل</span></div>
+
+        <h3 style="margin-top:15px">تواصل معنا </h3>
+        <form id="booking-form">
+          <input type="text" id="patient-name" placeholder="الاسم الكامل" required>
+          <input type="tel" id="patient-phone" placeholder="رقم الهاتف" required>
+          <input type="date" id="appt-date" required>
+          <select id="appt-time" required>
+            <option value="">اختر الوقت</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+          </select>
+          <textarea id="reason" rows="2" placeholder="سبب الزيارة"></textarea>
+          <button type="submit"> ارسل الرساله</button>
+          <button type="button" class="secondary" id="view-appts">عرض الرساله</button>
+        </form>
+
+        <div id="appointments-box" style="display:none;margin-top:10px">
+          <h4>الحجوزات الحالية</h4>
+          <div id="appts-list"></div>
+          <button class="secondary" id="close-appts">إغلاق</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    © 2025 منصة الدكتور — تصميم متطور بألوان الأسود والكُحلي ولمسات متحركة أنيقة
+  </footer>
+
+  <div class="float-btn" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ للأعلى</div>
+
+  <script>
+    const form=document.getElementById('booking-form');
+    const apptsBox=document.getElementById('appointments-box');
+    const apptsList=document.getElementById('appts-list');
+    const viewBtn=document.getElementById('view-appts');
+    const closeAppts=document.getElementById('close-appts');
+
+    function loadAppts(){return JSON.parse(localStorage.getItem('doctor_appts')||'[]');}
+    function saveAppts(list){localStorage.setItem('doctor_appts',JSON.stringify(list));}
+    function renderAppts(){
+      const list=loadAppts();apptsList.innerHTML='';
+      if(list.length===0){apptsList.innerHTML='<p>لا توجد حجوزات.</p>';return;}
+      list.forEach((a,i)=>{
+        const div=document.createElement('div');div.className='appt-item';
+        div.innerHTML=`<div><strong>${a.name}</strong><div>${a.date} - ${a.time}</div></div><button data-i="${i}" style="background:none;color:var(--success);border:none;cursor:pointer">❌</button>`;
+        apptsList.appendChild(div);
+      });
+      apptsList.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{
+        const i=btn.dataset.i;
+        const arr=loadAppts();
+        arr.splice(i,1);
+        saveAppts(arr);
+        renderAppts();
+      });
+    }
+
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const n=document.getElementById('patient-name').value.trim();
+      const p=document.getElementById('patient-phone').value.trim();
+      const d=document.getElementById('appt-date').value;
+      const t=document.getElementById('appt-time').value;
+      if(!n||!p||!d||!t)return alert('املأ جميع الحقول');
+      const arr=loadAppts();
+      if(arr.find(a=>a.date===d&&a.time===t))return alert('الوقت محجوز');
+      arr.push({name:n,phone:p,date:d,time:t});
+      saveAppts(arr);
+      alert('تم الحجز بنجاح');
+      form.reset();
+    }
+
+    viewBtn.onclick=()=>{apptsBox.style.display='block';renderAppts();}
+    closeAppts.onclick=()=>apptsBox.style.display='none';
+  </script>
+</body>
+</html>
